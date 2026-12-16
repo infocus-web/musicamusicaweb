@@ -274,11 +274,15 @@ export function Asesor({ whatsapp, compacto = false, alCerrar }: Props) {
       {/* Encabezado */}
       <div className="flex items-center gap-3 border-b px-4 py-3" style={{ borderColor: "var(--line)" }}>
         <Avatar />
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold leading-tight">Asesor del taller</p>
           <p className="muted text-xs"><span className="mr-1 inline-block h-2 w-2 rounded-full bg-emerald-500" />Te responde en 30 segundos</p>
         </div>
-        {objetivo && <button type="button" onClick={reiniciar} className="muted text-xs hover:underline">Empezar de nuevo</button>}
+        {objetivo && (
+          <button type="button" onClick={reiniciar} className="muted shrink-0 whitespace-nowrap text-xs hover:underline" aria-label="Empezar de nuevo">
+            <span className="sm:hidden">Reiniciar</span><span className="max-sm:hidden">Empezar de nuevo</span>
+          </button>
+        )}
         {alCerrar && <button type="button" onClick={alCerrar} className="muted grid h-8 w-8 place-items-center rounded-full text-lg hover:opacity-70" aria-label="Cerrar asesor">×</button>}
       </div>
       <div className="h-1" style={{ background: "var(--line)" }}>
@@ -343,7 +347,11 @@ export function Asesor({ whatsapp, compacto = false, alCerrar }: Props) {
                 ) : (
                   <Bot>
                     {resp.nivel?.[0] === "Principiante" && <span className="mb-1 block">Un consejo del taller: para empezar, un instrumento bien calibrado importa más que la marca. </span>}
-                    {final.usados.length ? "Mirá estos usados revisados que encajan con lo que buscás:" : "Ahora no tengo un usado publicado que encaje justo. Escribime y te paso opciones nuevas o usadas que todavía no publicamos."}
+                    {final.usados.length
+                      ? "Mirá estos usados revisados que encajan con lo que buscás:"
+                      : resp.preferencia?.[0] === "nuevo"
+                        ? "Buenísimo, te busco opciones nuevas dentro de tu presupuesto. Escribime por WhatsApp y te paso modelos y precios actualizados."
+                        : "Ahora no tengo un usado publicado que encaje justo. Escribime y te paso opciones nuevas o usadas que todavía no publicamos."}
                   </Bot>
                 )}
                 {final.usados.length > 0 && (
